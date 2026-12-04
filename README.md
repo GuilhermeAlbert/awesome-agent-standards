@@ -37,6 +37,7 @@ This registry tracks the files, formats, and protocols that agents use to read p
   - [pricing.md](#pricingmd)
   - [auth.md](#authmd)
   - [ai-plugin.json](#ai-pluginjson)
+  - [place-rules.json](#place-rulesjson-emerging)
 - [Protocols](#protocols)
   - [Model Context Protocol (MCP)](#model-context-protocol-mcp)
   - [Agent2Agent Protocol (A2A)](#agent2agent-protocol-a2a)
@@ -291,6 +292,16 @@ OpenAI introduced the convention for ChatGPT plugins. Plugins have since been su
 - Example: [OpenAI/plugins-quickstart](https://github.com/openai/plugins-quickstart)
 - Manifest example: [OpenAI/plugins-quickstart/.well-known/ai-plugin.json](https://github.com/openai/plugins-quickstart/blob/main/.well-known/ai-plugin.json)
 - Reference: [Microsoft Security Copilot API plugins](https://learn.microsoft.com/en-us/copilot/security/plugin-api)
+
+### place-rules.json (Emerging)
+
+A JSON file a place may publish at `/.well-known/place-rules.json` so that apps and agents can read that place's rules on camera glasses, recording, AI capture, robots and drones. A companion open registry links each reported entry to a public source. The file and the registry are informational: a missing activity is unspecified, not permitted, and the data is not legal advice.
+
+This is submitted as Emerging. We do not claim production adoption by multiple independent teams.
+
+- Spec: [openplacerules.org/spec.html](https://openplacerules.org/spec.html)
+- Schema: [place-rules.schema.json](https://openplacerules.org/spec/place-rules.schema.json)
+- Registry and API: [openplacerules.org/developers/](https://openplacerules.org/developers/)
 
 ---
 
