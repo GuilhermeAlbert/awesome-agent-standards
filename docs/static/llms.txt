@@ -29,11 +29,6 @@
 
 - [Engineering Resources](https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_resources): Skills, code performance, memory systems, inference, and evaluation tools.
 - [Engineering Playbook](https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_playbook): Patterns, tradeoffs, and verification metrics.
-- [GitHub Resource Survey](https://guilhermealbert.github.io/awesome-agent-standards/docs/github_resources_2026): Observed stars, activity, and selection notes for further resources.
-
-## Research
-
-- [2026 Research Review](https://guilhermealbert.github.io/awesome-agent-standards/docs/research_2026): Dated sources and adoption evidence for recent additions and candidates.
 
 ## Full Snapshot
 
