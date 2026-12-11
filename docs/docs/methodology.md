@@ -5,6 +5,8 @@ sidebar_position: 5
 
 # Methodology
 
+This page defines the bar for standards and convention entries. The companion [engineering resources](./engineering_resources.md) catalog separately documents reusable skills, tools, implementations, and guides with a concrete use and stated limits.
+
 > Defines how conventions are evaluated, documented, updated, and removed from this registry.
 
 The registry is a curated map of conventions, not an index of every AI-related file name. Each entry should be useful to teams deciding whether to adopt a convention in a real project.

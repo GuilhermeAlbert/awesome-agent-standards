@@ -84,7 +84,7 @@ URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/
 
 ### Design and UI
 
-Machine-readable design guidance for interface-generating agents.
+Design-system files and portable UI protocols for agent-generated interfaces.
 
 URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/design-ui
 
@@ -108,7 +108,7 @@ URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/
 
 ### Protocols
 
-MCP, A2A, and ACP interoperability boundaries.
+Agent, client, model API, application, commerce, and payment interoperability boundaries.
 
 URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/protocols
 
@@ -117,3 +117,27 @@ URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/
 Generated pages for copyable convention files.
 
 URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/examples
+
+### 2026 Research Review
+
+Dated primary sources, adoption evidence, and emerging agent specifications.
+
+URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/research_2026
+
+### Engineering Resources
+
+Reusable skills, inspection tools, memory systems, inference, and evaluation references.
+
+URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_resources
+
+### Engineering Playbook
+
+Practical code-quality, performance, memory, and agent design patterns with measurements.
+
+URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_playbook
+
+### GitHub Resource Survey
+
+Dated GitHub popularity snapshot and primary-source checks for sixteen engineering resources.
+
+URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/github_resources_2026

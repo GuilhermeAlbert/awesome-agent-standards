@@ -21,7 +21,14 @@ Agent standards and conventions are easier to compare when grouped by the role t
 | Help LLMs discover public docs | `llms.txt` and `llms-full.txt` | Predictable Markdown entry points reduce scraping ambiguity. |
 | Connect an agent to tools and data | MCP | MCP standardizes the agent-to-tool boundary. |
 | Connect independent agents | A2A | A2A standardizes discovery and task exchange between agents. |
-| Connect a coding agent to an editor | ACP | ACP standardizes the client-to-agent boundary. |
+| Connect a coding agent to an editor | Agent Client Protocol | Standardize the client-to-agent boundary. |
+| Package skills with tool connections | Agent Plugins | Ship a versioned manifest with skills and MCP configuration. |
+| Render interactive tool results in a chat | MCP Apps | Link MCP tools to HTML resources rendered inside the host. |
+| Render agent-generated native components | A2UI | Separate UI structure, data, and user actions. |
+| Stream agent activity to an application | AG-UI | Share run events, tool calls, text, and state with a frontend. |
+| Use a common model API | Open Responses | Standardize model input, output, tool calls, and streaming events. |
+| Integrate agent-driven checkout | UCP or Agentic Commerce Protocol | Define commerce contracts and capability negotiation. |
+| Pay for APIs and content programmatically | x402 or MPP | Exchange payment challenges and credentials over HTTP. |
 
 ## Instruction Layer
 
@@ -88,3 +95,15 @@ These standards define interoperability across different harness boundaries.
 - Model Context Protocol for agents, tools, and data
 - Agent2Agent Protocol for independent agents
 - Agent Client Protocol for coding agents and editor clients
+- AG-UI for agent backends and user-facing applications
+- Open Responses for model API interoperability
+- UCP and Agentic Commerce Protocol for commerce
+- x402 and MPP for machine payments
+
+## Interface and Packaging Layer
+
+- Agent Plugins packages skills and MCP servers under a portable manifest.
+- MCP Apps links tool results to interactive HTML inside compatible hosts.
+- A2UI describes interfaces rendered from registered components on the client.
+
+See the [2026 research review](./research_2026.md) for adoption evidence and upstream maturity.

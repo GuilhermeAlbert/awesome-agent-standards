@@ -22,7 +22,7 @@ Each entry in this family should make the following points clear:
 
 ### llms.txt
 
-A plain markdown file placed at `yourdomain.com/llms.txt` that tells AI crawlers which parts of your site are best suited for LLM ingestion. Proposed by Jeremy Howard (FastAI) in September 2024. A companion `llms-full.txt` contains the full content in a single file.
+A proposed Markdown index at `yourdomain.com/llms.txt` that helps LLMs locate documentation and context suitable for retrieval. It is guidance for finding content, rather than a crawler access-control or indexing policy. Proposed by Jeremy Howard (FastAI) in September 2024. A companion `llms-full.txt` contains the full content in a single file.
 
 By mid-2025, over 600 websites had adopted the standard, including Anthropic, Stripe, Cloudflare, Perplexity, Cursor, Hugging Face, and ElevenLabs. The pattern is distinct from SEO: it targets AI agents that retrieve documentation to answer developer questions, not search crawlers.
 

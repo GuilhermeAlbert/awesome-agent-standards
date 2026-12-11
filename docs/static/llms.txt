@@ -19,11 +19,21 @@
 - [Runtime and Guardrails](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/runtime-guardrails): Files and policies for scope, staged work, and safe execution.
 - [Prompt Assets](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/prompt-assets): Versioned prompt files and formats.
 - [Agent Skills](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/agent-skills): On-demand capability files and skill registries.
-- [Design and UI](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/design-ui): Machine-readable design guidance for interface-generating agents.
+- [Design and UI](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/design-ui): Design-system files and portable UI protocols for agent-generated interfaces.
 - [Evaluation and Testing](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/evaluation-testing): Version-controlled evaluation files for agent behavior.
 - [Observability and Tracing](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/observability-tracing): Semantic conventions for model, agent, tool, guardrail, and evaluation telemetry.
 - [Web and LLM Discoverability](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/discoverability): Predictable public files and URLs for model clients.
-- [Protocols](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/protocols): MCP, A2A, and ACP interoperability boundaries.
+- [Protocols](https://guilhermealbert.github.io/awesome-agent-standards/docs/conventions/protocols): Agent, client, model API, application, commerce, and payment interoperability boundaries.
+
+## Engineering Resources
+
+- [Engineering Resources](https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_resources): Skills, code performance, memory systems, inference, and evaluation tools.
+- [Engineering Playbook](https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_playbook): Patterns, tradeoffs, and verification metrics.
+- [GitHub Resource Survey](https://guilhermealbert.github.io/awesome-agent-standards/docs/github_resources_2026): Observed stars, activity, and selection notes for further resources.
+
+## Research
+
+- [2026 Research Review](https://guilhermealbert.github.io/awesome-agent-standards/docs/research_2026): Dated sources and adoption evidence for recent additions and candidates.
 
 ## Full Snapshot
 
