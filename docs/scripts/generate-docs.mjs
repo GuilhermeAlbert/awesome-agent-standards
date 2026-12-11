@@ -226,7 +226,6 @@ These standards define interoperability across different harness boundaries.
 - MCP Apps links tool results to interactive HTML inside compatible hosts.
 - A2UI describes interfaces rendered from registered components on the client.
 
-See the [2026 research review](./research_2026.md) for adoption evidence and upstream maturity.
 `,
   },
   {
@@ -276,9 +275,9 @@ The repository already tracks \`.prompt\` and \`system_prompt.txt\` as broader p
 - Docs: [GitHub Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet)
 - Status: [GitHub Copilot response customization](https://docs.github.com/en/copilot/concepts/prompting/response-customization)
 
-## Research scope
+## Evidence and status
 
-The [2026 research review](./research_2026.md) explains the selection and links to adoption evidence. The entries below were checked on 2026-12-11; the labels describe this registry's assessment rather than certification by a standards body.
+Each entry links its primary sources and names the evidence needed for promotion. The labels describe this registry's assessment rather than certification by a standards body.
 
 ## MCP Skills extension
 
@@ -582,10 +581,8 @@ function frontMatter(title, position) {
 function rewriteReadmeLinks(markdown) {
   return markdown
     .replace(/\]\(examples\/README\.md\)/g, '](/docs/examples)')
-    .replace(/\]\(docs\/docs\/research_2026\.md\)/g, '](/docs/research_2026)')
     .replace(/\]\(docs\/docs\/engineering_resources\.md\)/g, '](/docs/engineering_resources)')
     .replace(/\]\(docs\/docs\/engineering_playbook\.md\)/g, '](/docs/engineering_playbook)')
-    .replace(/\]\(docs\/docs\/github_resources_2026\.md\)/g, '](/docs/github_resources_2026)')
     .replace(/\]\(LICENSE\)/g, `](${repositoryUrl}/blob/main/LICENSE)`)
     .replace(/\]\(CONTRIBUTING\.md(#[^)]*)?\)/g, (_, fragment = '') =>
       `](${repositoryUrl}/blob/main/CONTRIBUTING.md${fragment})`);
@@ -836,10 +833,8 @@ const llmPages = [
   ],
   ['conventions/protocols', 'Protocols', 'Agent, client, model API, application, commerce, and payment interoperability boundaries.'],
   ['examples', 'Examples', 'Generated pages for copyable convention files.'],
-  ['research_2026', '2026 Research Review', 'Dated primary sources, adoption evidence, and emerging agent specifications.'],
   ['engineering_resources', 'Engineering Resources', 'Reusable skills, inspection tools, memory systems, inference, and evaluation references.'],
   ['engineering_playbook', 'Engineering Playbook', 'Practical code-quality, performance, memory, and agent design patterns with measurements.'],
-  ['github_resources_2026', 'GitHub Resource Survey', 'Dated GitHub popularity snapshot and primary-source checks for sixteen engineering resources.'],
 ];
 
 export function renderLlmsDocuments() {
@@ -870,11 +865,6 @@ ${families}
 
 - [Engineering Resources](${siteDocsUrl}/engineering_resources): Skills, code performance, memory systems, inference, and evaluation tools.
 - [Engineering Playbook](${siteDocsUrl}/engineering_playbook): Patterns, tradeoffs, and verification metrics.
-- [GitHub Resource Survey](${siteDocsUrl}/github_resources_2026): Observed stars, activity, and selection notes for further resources.
-
-## Research
-
-- [2026 Research Review](${siteDocsUrl}/research_2026): Dated sources and adoption evidence for recent additions and candidates.
 
 ## Full Snapshot
 
