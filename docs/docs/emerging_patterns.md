@@ -46,9 +46,9 @@ The repository already tracks `.prompt` and `system_prompt.txt` as broader promp
 - Docs: [GitHub Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet)
 - Status: [GitHub Copilot response customization](https://docs.github.com/en/copilot/concepts/prompting/response-customization)
 
-## Research scope
+## Evidence and status
 
-The [2026 research review](./research_2026.md) explains the selection and links to adoption evidence. The entries below were checked on 2026-12-11; the labels describe this registry's assessment rather than certification by a standards body.
+Each entry links its primary sources and names the evidence needed for promotion. The labels describe this registry's assessment rather than certification by a standards body.
 
 ## MCP Skills extension
 
