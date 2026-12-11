@@ -24,7 +24,7 @@ These files live in a repository root and tell AI coding agents how to behave in
 
 ### AGENTS.md
 
-The cross-tool standard for agent context. The [Agentic AI Foundation](https://aaif.org), part of the Linux Foundation, maintains it after OpenAI donated the project in December 2025 alongside Anthropic's MCP and Block's Goose. Claude Code, Cursor, Copilot, Gemini CLI, and other agents can read the same file.
+The cross-tool standard for agent context. The [Agentic AI Foundation](https://aaif.io), part of the Linux Foundation, maintains it after OpenAI donated the project in December 2025 alongside Anthropic's MCP and Block's Goose. Claude Code, Cursor, Copilot, Gemini CLI, and other agents can read the same file.
 
 A typical AGENTS.md documents build commands, coding conventions, PR rules, and what the agent must not touch. In monorepos, each subdirectory can have its own AGENTS.md that inherits from the root. Agents read the nearest file in the directory tree.
 

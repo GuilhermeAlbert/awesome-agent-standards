@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "docs-tools",
+  "version": "1.0.0",
+  "description": "Example package connecting an agent to a documentation MCP server.",
+  "license": "MIT"
+}

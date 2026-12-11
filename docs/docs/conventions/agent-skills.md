@@ -24,21 +24,23 @@ Skills are modular, on-demand capability files. An agent reads the relevant skil
 
 ### SKILL.md
 
-A Markdown file with a YAML frontmatter header (`name`, `description`, `tools`, triggers) and a body containing workflows, checklists, and output templates. The agent reads the file only when the task triggers it.
+A directory containing a `SKILL.md` with required YAML frontmatter fields `name` and `description`, followed by Markdown instructions and optional supporting scripts, references, or assets. The specification also defines optional metadata and an experimental `allowed-tools` field; additional invocation and tool settings can be client-specific.
 
-Published by Anthropic as an open standard in December 2025. OpenAI adopted the same format for Codex CLI and ChatGPT in the same period. GitHub Copilot followed in December 2025, reading skills from `.github/skills/`.
+Published by Anthropic as an open standard in December 2025 and contributed to the Agentic AI Foundation in October 2026. Claude Code, Codex, and GitHub Copilot document compatible skill folders and load their instructions when relevant.
 
-Standard install locations:
+Documented local discovery locations:
 
-| Agent          | Personal            | Project           |
-| -------------- | ------------------- | ----------------- |
-| Claude Code    | `~/.claude/skills/` | `.claude/skills/` |
-| Codex CLI      | `~/.codex/skills/`  | `.codex/skills/`  |
-| GitHub Copilot | Not supported       | `.github/skills/` |
+| Agent | Personal | Project |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` or `~/.agents/skills/` | `.github/skills/`, `.claude/skills/`, or `.agents/skills/` |
 
-For teams using multiple agents, the symlink pattern keeps a canonical `.skills/` directory and links each agent to it.
+Locations and availability depend on the client and execution surface. A personal skill on a developer's machine is not automatically available in a cloud session.
 
-- Spec: [agentskills.io](https://agentskills.io)
+- Spec: [Agent Skills specification](https://agentskills.io/specification)
+- Discovery: [Claude Code skills](https://code.claude.com/docs/en/skills), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [GitHub Copilot skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
+- Governance: [Linux Foundation: Agent Skills joins AAIF](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox)
 - Docs: [platform.claude.com: Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - Docs: [platform.claude.com: Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - Community repos: [skillmatic-ai/awesome-agent-skills](https://github.com/skillmatic-ai/awesome-agent-skills), [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)
@@ -48,11 +50,23 @@ For teams using multiple agents, the symlink pattern keeps a canonical `.skills/
 A community registry and package manager for agent skills. Tracks install counts across a public leaderboard and lets anyone publish or discover skills for any supported agent. Install any skill into the current project with a single command:
 
 ```sh
-npx skills init
+npx skills add vercel-labs/agent-skills
 ```
 
-Supports all major agents: AMP, Antigravity, Claude Code, ClawdBot, Cline, Codex, Cursor, Droid, Gemini, GitHub Copilot, Goose, Kilo, Kiro CLI, Nous Research, OpenCode, Roo, Trae, VSCode, and Windsurf.
+Supports clients including Claude Code, Cursor, Codex, GitHub Copilot, Gemini, Cline, Windsurf, and OpenClaw. Check the CLI documentation for the current client list and installation behavior.
+
+Project installs are recorded in `skills-lock.json`, with source commits and content hashes used by `npx skills install` to restore them. This lockfile is a skills CLI convention rather than part of the Agent Skills specification.
 
 - Registry: [skills.sh](https://skills.sh/)
+- Docs: [skills.sh installation guide](https://skills.sh/docs)
+- Lockfile and commands: [Vercel skills CLI](https://github.com/vercel-labs/skills)
+
+### Agent Plugins (`plugin.json` and `mcp.json`)
+
+A portable package format that bundles agent skills and MCP server configuration under a root `plugin.json` manifest, with optional `skills/` and `mcp.json` components. The published specification defines discovery, schema versions, package-relative paths, and client extension namespaces; its compatibility directory lists VS Code, Cursor, GitHub Copilot, ChatGPT and Codex, Kiro, and other clients.
+
+- Spec: [Agent Plugins specification](https://agent-plugins.org/specification)
+- Adoption: [Compatible clients and supported components](https://agent-plugins.org/compatible-clients)
+- Implementation: [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
 
 ---

@@ -1,0 +1,25 @@
+{
+  "model": "example-model",
+  "input": "Find the repository setup instructions.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "search_docs",
+      "description": "Search project documentation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    }
+  ],
+  "stream": true
+}

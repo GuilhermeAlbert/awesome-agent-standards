@@ -15,9 +15,9 @@ The source of truth remains the repository root `README.md`. The Docusaurus site
 - Open protocols that standardize how agents connect to tools, resources, APIs, or each other.
 - Patterns with public documentation, specs, canonical references, or clear production usage.
 
-## What Does Not Belong Here
+## What Does Not Qualify as a Standard
 
-- Frameworks, SaaS products, or libraries by themselves.
+- Frameworks, SaaS products, or libraries by themselves. The companion engineering catalog evaluates practical implementations separately.
 - Private team templates without external adoption.
 - Useful file names that have not become a recognizable convention.
 
@@ -29,4 +29,6 @@ The source of truth remains the repository root `README.md`. The Docusaurus site
 - Use the [Decision Guide](./decision_guide.md) to choose a convention for a specific project need.
 - Review the [Methodology](./methodology.md) and [Status Taxonomy](./status_taxonomy.md) before proposing new entries.
 - Check [Emerging Patterns](./emerging_patterns.md) for candidates that still need adoption or specification evidence.
+- Browse [Engineering Resources](./engineering_resources.md) for reusable skills, tools, memory systems, and performance guides.
+- Use the [Engineering Playbook](./engineering_playbook.md) to connect them to patterns and measurements.
 - Explore copyable files in [Examples](./examples/index.md).

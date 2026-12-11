@@ -1,6 +1,8 @@
 # Examples
 
-> Minimal, copyable examples for each convention in the root README.
+> Minimal, copyable examples of file formats and protocol messages in the root README.
+
+Protocol payloads are illustrative, not complete deployments or conformance tests. The `example.com` endpoints and `example-model` identifier must be replaced. The UCP profile pins the 2026-08-25 shape; the plugin files target Agent Plugins 1.0.0.
 
 Each folder uses a stable slug instead of repeating filenames in the directory name. Inside each folder, the files keep the path or filename a project would normally use.
 
@@ -32,6 +34,8 @@ Each folder uses a stable slug instead of repeating filenames in the directory n
 ## Agent skill files
 
 - [SKILL.md](skill-md/SKILL.md)
+- [Agent Plugins manifest](agent-plugins/plugin.json)
+- [Agent Plugins MCP configuration](agent-plugins/mcp.json)
 
 ## Design and UI conventions
 
@@ -54,3 +58,6 @@ Each folder uses a stable slug instead of repeating filenames in the directory n
 
 - [Model Context Protocol config](model-context-protocol/claude_desktop_config.json)
 - [Agent Card](agent-cards/.well-known/agent-card.json)
+- [Open Responses request](open-responses/request.json)
+- [AG-UI event stream](ag-ui/events.jsonl)
+- [UCP discovery profile](universal-commerce/.well-known/ucp)

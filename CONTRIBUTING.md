@@ -4,7 +4,7 @@ Thank you for considering a contribution. This curated registry uses a deliberat
 
 ## Criteria for inclusion
 
-An accepted entry belongs in the main README if it meets all three conditions:
+An accepted standards entry belongs in the main registry if it meets all three conditions:
 
 1. **Adopted by more than one team or tool in production.** A spec draft or personal project does not qualify. There must be observable, independent adoption.
 2. **Has a public spec, docs, or canonical reference.** A GitHub repo, published doc site, or archived proposal counts. A blog post alone does not.
@@ -26,19 +26,27 @@ Kind and maturity are separate. The documentation uses `accepted`, `candidate`, 
 ## How to open a PR
 
 1. Fork the repository.
-2. Edit `README.md` only. Add your entry under the appropriate section.
+2. Edit `README.md` under the appropriate section. Run `npm run generate` from `docs/` and include generated updates when the mirrored documentation changes.
 3. Write the description in plain prose: one or two sentences that say what the convention does and why it exists. No bullet points within the description. No marketing language.
 4. Link to the primary source first (spec, official docs, canonical repo). Secondary references (guides, community repos) may follow.
 5. Open a PR. Fill in the pull request template.
 
 If you are unsure which section fits, explain your reasoning in the PR description. New sections may be created if warranted, but they require at least two entries.
 
-## What does not belong
+## What does not qualify as a standards entry
 
 - Frameworks and libraries (LangChain, LlamaIndex, AutoGen, etc.)
 - Hosted products and commercial services
 - Tooling that is not itself a file-based convention or protocol
 - Anything that requires a single vendor's platform to function and has no independent spec
+
+## Engineering resources
+
+The companion engineering catalog accepts skill collections, inspection tools, memory implementations, inference systems, and technical guides with a concrete use for improving code or agent behavior. These references are not standards entries and do not receive the registry's maturity labels.
+
+For each resource, link the original maintainer or author, describe what it does, identify when it helps, and state material client, version, deployment, or measurement limits. Label community collections accurately. Keep the short README entry and `docs/docs/engineering_resources.md` consistent; use `docs/docs/engineering_playbook.md` for patterns and evaluation methods.
+
+Do not present installation counts, a hosted-service benchmark, or a vendor case study as evidence of improvement in every project. Keep deprecated catalogs linked to their current replacement when one is documented.
 
 ## Writing style
 

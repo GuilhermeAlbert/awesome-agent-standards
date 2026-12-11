@@ -47,7 +47,7 @@ const sectionPages = [
     heading: 'Design and UI conventions',
     position: 5,
     description:
-      'Machine-readable design guidance for agents that generate product interfaces.',
+      'Design-system files and portable UI protocols for agent-generated interfaces.',
   },
   {
     id: 'evaluation-testing',
@@ -100,9 +100,9 @@ The source of truth remains the repository root \`README.md\`. The Docusaurus si
 - Open protocols that standardize how agents connect to tools, resources, APIs, or each other.
 - Patterns with public documentation, specs, canonical references, or clear production usage.
 
-## What Does Not Belong Here
+## What Does Not Qualify as a Standard
 
-- Frameworks, SaaS products, or libraries by themselves.
+- Frameworks, SaaS products, or libraries by themselves. The companion engineering catalog evaluates practical implementations separately.
 - Private team templates without external adoption.
 - Useful file names that have not become a recognizable convention.
 
@@ -114,6 +114,8 @@ The source of truth remains the repository root \`README.md\`. The Docusaurus si
 - Use the [Decision Guide](./decision_guide.md) to choose a convention for a specific project need.
 - Review the [Methodology](./methodology.md) and [Status Taxonomy](./status_taxonomy.md) before proposing new entries.
 - Check [Emerging Patterns](./emerging_patterns.md) for candidates that still need adoption or specification evidence.
+- Browse [Engineering Resources](./engineering_resources.md) for reusable skills, tools, memory systems, and performance guides.
+- Use the [Engineering Playbook](./engineering_playbook.md) to connect them to patterns and measurements.
 - Explore copyable files in [Examples](./examples/index.md).
 `,
   },
@@ -139,7 +141,14 @@ Agent standards and conventions are easier to compare when grouped by the role t
 | Help LLMs discover public docs | \`llms.txt\` and \`llms-full.txt\` | Predictable Markdown entry points reduce scraping ambiguity. |
 | Connect an agent to tools and data | MCP | MCP standardizes the agent-to-tool boundary. |
 | Connect independent agents | A2A | A2A standardizes discovery and task exchange between agents. |
-| Connect a coding agent to an editor | ACP | ACP standardizes the client-to-agent boundary. |
+| Connect a coding agent to an editor | Agent Client Protocol | Standardize the client-to-agent boundary. |
+| Package skills with tool connections | Agent Plugins | Ship a versioned manifest with skills and MCP configuration. |
+| Render interactive tool results in a chat | MCP Apps | Link MCP tools to HTML resources rendered inside the host. |
+| Render agent-generated native components | A2UI | Separate UI structure, data, and user actions. |
+| Stream agent activity to an application | AG-UI | Share run events, tool calls, text, and state with a frontend. |
+| Use a common model API | Open Responses | Standardize model input, output, tool calls, and streaming events. |
+| Integrate agent-driven checkout | UCP or Agentic Commerce Protocol | Define commerce contracts and capability negotiation. |
+| Pay for APIs and content programmatically | x402 or MPP | Exchange payment challenges and credentials over HTTP. |
 
 ## Instruction Layer
 
@@ -206,6 +215,18 @@ These standards define interoperability across different harness boundaries.
 - Model Context Protocol for agents, tools, and data
 - Agent2Agent Protocol for independent agents
 - Agent Client Protocol for coding agents and editor clients
+- AG-UI for agent backends and user-facing applications
+- Open Responses for model API interoperability
+- UCP and Agentic Commerce Protocol for commerce
+- x402 and MPP for machine payments
+
+## Interface and Packaging Layer
+
+- Agent Plugins packages skills and MCP servers under a portable manifest.
+- MCP Apps links tool results to interactive HTML inside compatible hosts.
+- A2UI describes interfaces rendered from registered components on the client.
+
+See the [2026 research review](./research_2026.md) for adoption evidence and upstream maturity.
 `,
   },
   {
@@ -254,6 +275,242 @@ The repository already tracks \`.prompt\` and \`system_prompt.txt\` as broader p
 
 - Docs: [GitHub Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet)
 - Status: [GitHub Copilot response customization](https://docs.github.com/en/copilot/concepts/prompting/response-customization)
+
+## Research scope
+
+The [2026 research review](./research_2026.md) explains the selection and links to adoption evidence. The entries below were checked on 2026-12-11; the labels describe this registry's assessment rather than certification by a standards body.
+
+## MCP Skills extension
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+The \`io.modelcontextprotocol/skills\` extension publishes Agent Skills alongside an MCP server. It defines skill discovery and retrieval while serving skill content through MCP resources; the published extension is beta even though its originating SEP is Final.
+
+**Evidence to review:** Check support against the released extension and its implementation matrix. A merged SEP, a prototype, and released client support are different evidence levels.
+
+- Spec: [MCP Skills extension](https://skills.extensions.modelcontextprotocol.io/)
+- Implementations: [Released, partial, and planned implementations](https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/implementations.md)
+
+## MCP Events extension
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+The \`io.modelcontextprotocol/events\` extension addresses server-originated events, event-type discovery, subscriptions, and delivery. The working-group repository lists the extension as Beta and retains an incubation warning.
+
+**Evidence to review:** Verify interoperability and released clients before promoting it. Do not infer stable extension status from SEP-3415 being Final.
+
+- Spec and status: [MCP Tasks and Events working group](https://github.com/modelcontextprotocol/ext-events)
+- Reference implementation: [MCP Everything server features](https://github.com/modelcontextprotocol/servers/blob/main/src/everything/docs/features.md)
+
+## WebMCP
+
+**Kind:** Emerging
+
+**Status:** Watchlist
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+WebMCP exposes website functionality as structured JavaScript tools for browser agents. The current report is published by the Web Machine Learning Community Group and explicitly says it is neither a W3C Standard nor on the W3C Standards Track.
+
+**Evidence to review:** Track browser shipping status, cross-browser interoperability, and changes to the API. Browser-side tool registration is a separate boundary from a remote MCP server.
+
+- Draft: [WebMCP report and document status](https://webmachinelearning.github.io/webmcp/)
+
+## Agent Payments Protocol (AP2)
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+AP2 specifies verifiable checkout and payment mandates for agents acting with a human present or under delegated authority. The v0.2 documentation defines open and closed mandates through its agent authorization framework.
+
+**Evidence to review:** Find named, independent production deployments that implement the current mandate model. Partner announcements and sample integrations alone do not establish production adoption.
+
+- Spec: [AP2 payment specification](https://ap2-protocol.org/ap2/specification/)
+- Authorization: [AP2 agent authorization framework](https://ap2-protocol.org/ap2/agent_authorization/)
+
+## Open Agentic Schema Framework (OASF)
+
+**Kind:** Standard
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+OASF defines records for agent metadata, skills, domains, and modules, with public schemas and validation tooling. It describes capabilities for discovery rather than implementing agent-to-agent task exchange.
+
+**Evidence to review:** Document independent production consumers of the same released schema. AGNTCY reference applications and a hosted schema validator are useful evidence but do not establish broad adoption by themselves.
+
+- Schema: [agntcy/oasf](https://github.com/agntcy/oasf)
+- Validation: [OASF schema server](https://docs.agntcy.org/oasf/oasf-server/)
+
+## Agent Network Protocol (ANP)
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+ANP publishes a protocol suite for agent identity, descriptions, discovery, and messaging. Its specification index distinguishes released identity and discovery documents from draft authorization and meta-protocol documents; the whole suite should not receive one blanket stability label.
+
+**Evidence to review:** Verify independent deployed implementations for each relevant specification and profile. Record the selected release instead of assuming every document in the repository has the same status.
+
+- Specs: [Agent Network Protocol specification index](https://github.com/agent-network-protocol/AgentNetworkProtocol)
+- SDK: [AgentConnect](https://github.com/agent-network-protocol/AgentConnect)
+
+## NLWeb
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+NLWeb defines conversational website endpoints that return structured answers using Schema.org, with an MCP-accessible \`ask\` interface. Its canonical repository distinguishes the protocol from its Python reference implementation and associated tools.
+
+**Evidence to review:** Evaluate the protocol contract and independent implementations separately from adoption of the reference server. Confirm the current canonical specification before selecting a version.
+
+- Protocol and reference: [nlweb-ai/NLWeb](https://github.com/nlweb-ai/NLWeb)
+
+## Agent Auth (AAuth)
+
+**Kind:** Protocol
+
+**Status:** Watchlist
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+The OpenID Foundation's AAuth working group is developing agent identity, principal binding, delegation, and authorization across trust domains. Its resources page records the drafts adopted at the group's first meeting.
+
+**Evidence to review:** Track adopted draft revisions, independent implementations, and conformance work. Working-group adoption is a standards-process milestone, not a completed OpenID standard or an IETF RFC.
+
+- Scope: [OpenID AAuth working group](https://openid.net/wg/aauth/)
+- Drafts: [Adopted AAuth specifications](https://github.com/openid/aauth/blob/main/resources.md)
+
+## Web Bot Auth
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+The Web Bot Auth working group is specifying HTTP Message Signatures for authenticated automated web traffic. Its charter focuses on authenticating the automated client; end-user authentication is outside that scope.
+
+**Evidence to review:** Track the active working-group draft and independent deployments of compatible behavior. Existing HTTP Message Signatures do not make this agent-specific profile a finished RFC.
+
+- Draft: [HTTP Message Signatures for automated traffic](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/)
+- Scope: [Web Bot Auth working-group charter](https://datatracker.ietf.org/group/webbotauth/about/)
+
+## Specification-driven artifact bundles
+
+**Kind:** Convention
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+Kiro organizes feature work into \`requirements.md\`, \`design.md\`, and \`tasks.md\`. GitHub Spec Kit uses feature specifications, implementation plans, task lists, and a project constitution; these are related workflows with different paths and contracts.
+
+**Evidence to review:** Check whether another tool can consume the same artifacts without conversion. Similar filenames show a recurring pattern but do not establish a shared format; Kiro's lowercase \`design.md\` is also distinct from the visual-system \`DESIGN.md\` entry.
+
+- Workflow: [Kiro Specs](https://kiro.dev/docs/specs/)
+- Artifacts: [GitHub Spec Kit task generation](https://github.com/github/spec-kit/blob/main/templates/commands/tasks.md)
+
+## Persona and workspace files (\`SOUL.md\`, \`IDENTITY.md\`, \`USER.md\`)
+
+**Kind:** Convention
+
+**Status:** Watchlist
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+OpenClaw documents workspace files for persona, identity, user preferences, operating instructions, and startup behavior. The current English workspace documentation lists \`HEARTBEAT.md\` and \`TOOLS.md\` under retired files, with local tool notes moved into an \`AGENTS.md\` Tools section.
+
+**Evidence to review:** Require independent tools with documented compatible semantics before promoting these filenames. Verify current English reference documentation because older or translated setup guides can describe retired layouts.
+
+- Current reference: [OpenClaw agent workspace](https://docs.openclaw.ai/concepts/agent-workspace)
+
+## Open Agent Spec
+
+**Kind:** Standard
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+Oracle's Open Agent Spec describes agents and structured workflows in a framework-independent declarative language. The specification concerns portable system definitions; runtime adapters and the supporting Python package are implementations of that contract.
+
+**Evidence to review:** Verify independent production use of portable definitions across runtimes, beyond examples and adapters maintained in the originating project.
+
+- Spec and implementations: [oracle/agent-spec](https://github.com/oracle/agent-spec)
+
+## Secure Low-Latency Interactive Messaging (SLIM)
+
+**Kind:** Protocol
+
+**Status:** Candidate
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+AGNTCY's SLIM provides secure messaging for agent applications, including point-to-point and group communication. It addresses message transport and security at a different layer from A2A's task and artifact model.
+
+**Evidence to review:** Record a public wire contract and independent production deployments of compatible versions. Reference applications are useful for testing but should not be counted as unrelated adopters.
+
+- Protocol and implementation: [agntcy/slim](https://github.com/agntcy/slim)
+
+## IETF agentproto
+
+**Kind:** Emerging
+
+**Status:** Watchlist
+
+**Checked:** 2026-12-11
+
+**Review after:** 2027-03-01
+
+The IETF Agent Communication Protocols working group has an approved charter for agentic dialog correlation, lifecycle, context propagation, and a reference architecture. Its charter distinguishes dialog identifiers and lifecycle state from model prompts, retrieved documents, and conversation memory.
+
+**Evidence to review:** Track adopted documents and eventual specifications. An approved charter defines work to be done; it is not itself a deployed agent communication standard.
+
+- Charter and milestones: [IETF Agent Communication Protocols](https://datatracker.ietf.org/doc/charter-ietf-agentproto/)
 `,
   },
   {
@@ -325,8 +582,13 @@ function frontMatter(title, position) {
 function rewriteReadmeLinks(markdown) {
   return markdown
     .replace(/\]\(examples\/README\.md\)/g, '](/docs/examples)')
+    .replace(/\]\(docs\/docs\/research_2026\.md\)/g, '](/docs/research_2026)')
+    .replace(/\]\(docs\/docs\/engineering_resources\.md\)/g, '](/docs/engineering_resources)')
+    .replace(/\]\(docs\/docs\/engineering_playbook\.md\)/g, '](/docs/engineering_playbook)')
+    .replace(/\]\(docs\/docs\/github_resources_2026\.md\)/g, '](/docs/github_resources_2026)')
     .replace(/\]\(LICENSE\)/g, `](${repositoryUrl}/blob/main/LICENSE)`)
-    .replace(/\]\(CONTRIBUTING\.md\)/g, `](${repositoryUrl}/blob/main/CONTRIBUTING.md)`);
+    .replace(/\]\(CONTRIBUTING\.md(#[^)]*)?\)/g, (_, fragment = '') =>
+      `](${repositoryUrl}/blob/main/CONTRIBUTING.md${fragment})`);
 }
 
 function extractSection(markdown, heading) {
@@ -555,7 +817,7 @@ const llmPages = [
   [
     'conventions/design-ui',
     'Design and UI',
-    'Machine-readable design guidance for interface-generating agents.',
+    'Design-system files and portable UI protocols for agent-generated interfaces.',
   ],
   [
     'conventions/evaluation-testing',
@@ -572,8 +834,12 @@ const llmPages = [
     'Web and LLM Discoverability',
     'Predictable public files and URLs for model clients.',
   ],
-  ['conventions/protocols', 'Protocols', 'MCP, A2A, and ACP interoperability boundaries.'],
+  ['conventions/protocols', 'Protocols', 'Agent, client, model API, application, commerce, and payment interoperability boundaries.'],
   ['examples', 'Examples', 'Generated pages for copyable convention files.'],
+  ['research_2026', '2026 Research Review', 'Dated primary sources, adoption evidence, and emerging agent specifications.'],
+  ['engineering_resources', 'Engineering Resources', 'Reusable skills, inspection tools, memory systems, inference, and evaluation references.'],
+  ['engineering_playbook', 'Engineering Playbook', 'Practical code-quality, performance, memory, and agent design patterns with measurements.'],
+  ['github_resources_2026', 'GitHub Resource Survey', 'Dated GitHub popularity snapshot and primary-source checks for sixteen engineering resources.'],
 ];
 
 export function renderLlmsDocuments() {
@@ -599,6 +865,16 @@ ${startHere}
 ## Core Convention Families
 
 ${families}
+
+## Engineering Resources
+
+- [Engineering Resources](${siteDocsUrl}/engineering_resources): Skills, code performance, memory systems, inference, and evaluation tools.
+- [Engineering Playbook](${siteDocsUrl}/engineering_playbook): Patterns, tradeoffs, and verification metrics.
+- [GitHub Resource Survey](${siteDocsUrl}/github_resources_2026): Observed stars, activity, and selection notes for further resources.
+
+## Research
+
+- [2026 Research Review](${siteDocsUrl}/research_2026): Dated sources and adoption evidence for recent additions and candidates.
 
 ## Full Snapshot
 
