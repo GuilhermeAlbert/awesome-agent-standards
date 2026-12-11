@@ -99,7 +99,7 @@ The named source matters: unrelated repositories can publish a skill called `sec
 
 ## Additional GitHub resources
 
-The [GitHub survey](./github_resources_2026.md) records observed stars and activity for these sixteen additions. The source and concrete use determine their role here; popularity does not qualify them as standards.
+These resources cover coding workflows, repository context, persistent task state, skill security, and evaluation. Each entry describes its practical use and adoption limits.
 
 | Resource | Type and purpose | Use it for | Check before adoption |
 | --- | --- | --- | --- |

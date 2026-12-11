@@ -9,8 +9,6 @@ sidebar_position: 2
 
 This registry tracks the files, formats, and protocols that agents use to read project context, share capabilities, coordinate work, and interact with tools.
 
-The [2026 research review](/docs/research_2026) records recent additions, adoption evidence, and proposals that remain under review. Sources were checked on 2026-12-11.
-
 The companion engineering resources cover reusable skills, code quality, application performance, agent memory, context management, and evaluation.
 
 ---
@@ -436,8 +434,6 @@ An open machine-payment protocol co-authored by Tempo and Stripe that exchanges 
 ## Engineering resources
 
 Practical skills, tools, and guides for improving code and agent systems. These resources have their own implementation scope; they are not classified as standards. The [engineering resource guide](/docs/engineering_resources) records when to use each one and its limits, and the [engineering playbook](/docs/engineering_playbook) connects them to measurable patterns.
-
-The [GitHub resource survey](/docs/github_resources_2026) records the popularity snapshot and selection notes for sixteen further references, observed on 2026-12-11.
 
 ### Skill collections
 

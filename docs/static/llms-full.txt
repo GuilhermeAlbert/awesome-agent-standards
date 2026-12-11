@@ -118,12 +118,6 @@ Generated pages for copyable convention files.
 
 URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/examples
 
-### 2026 Research Review
-
-Dated primary sources, adoption evidence, and emerging agent specifications.
-
-URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/research_2026
-
 ### Engineering Resources
 
 Reusable skills, inspection tools, memory systems, inference, and evaluation references.
@@ -135,9 +129,3 @@ URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_
 Practical code-quality, performance, memory, and agent design patterns with measurements.
 
 URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/engineering_playbook
-
-### GitHub Resource Survey
-
-Dated GitHub popularity snapshot and primary-source checks for sixteen engineering resources.
-
-URL: https://guilhermealbert.github.io/awesome-agent-standards/docs/github_resources_2026

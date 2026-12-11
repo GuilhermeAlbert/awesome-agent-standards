@@ -105,5 +105,3 @@ These standards define interoperability across different harness boundaries.
 - Agent Plugins packages skills and MCP servers under a portable manifest.
 - MCP Apps links tool results to interactive HTML inside compatible hosts.
 - A2UI describes interfaces rendered from registered components on the client.
-
-See the [2026 research review](./research_2026.md) for adoption evidence and upstream maturity.
