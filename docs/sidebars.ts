@@ -10,10 +10,8 @@ const sidebars: SidebarsConfig = {
     'methodology',
     'status_taxonomy',
     'emerging_patterns',
-    'research_2026',
     'engineering_resources',
     'engineering_playbook',
-    'github_resources_2026',
     'maintainers',
     {
       type: 'category',
