@@ -249,6 +249,21 @@ The file has support from two review products, but its scope, precedence, and ex
 - Docs: [GitHub Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review)
 - Adoption: [Claude Code changelog](https://code.claude.com/docs/en/changelog)
 
+## GUARDS.md
+
+**Kind:** Emerging
+
+**Status:** Watchlist
+
+**Checked:** 2027-01-01
+
+GUARDS.md stores rules for file access and actions that require approval in a Markdown file with YAML front matter. The reference implementation checks these rules through coding agent hooks and a local MCP proxy.
+
+**Evidence to review:** Do independent clients implement the same rules for protected paths and approvals? The project's own adapters support several clients, but that alone does not establish independent adoption.
+
+- Specification: [GUARDS.md specification](https://github.com/framerslab/guards.md/blob/master/SPEC.md)
+- Implementation: [Framers Lab reference tools](https://github.com/framerslab/guards.md)
+
 ## Project MCP configuration
 
 **Status:** Candidate
